@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Ghar Official</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f5f6fa}
+header{background:#0f172a;color:#fff;text-align:center;padding:18px;font-size:22px;font-weight:bold}
+.tag{font-size:13px;opacity:.8;margin-top:5px}
+.container{max-width:1100px;margin:auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.card img{width:100%;height:220px;object-fit:cover}
+.info{padding:14px}
+.name{font-weight:bold;font-size:17px}
+.price{color:#059669;font-weight:bold;margin:8px 0}
+.btn{display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+footer{text-align:center;padding:20px;font-size:13px;color:#666}
+</style>
+</head>
+
+<body>
+
+<header>
+Tech Ghar Official
+<div class="tag">Live packing • Pay after checking • All India Shipping</div>
+</header>
+
+<div class="container">
+<div id="products" class="grid"></div>
+</div>
+
+<footer>
+© 2026 Tech Ghar Official
+</footer>
+
+<script>
+const phone = "917908754639";
+
+const products = [
+{
+name: "AirPods Pro",
+price: "₹999",
+image: "airpods.jpg",
+msg: "I want AirPods Pro"
+},
+{
+name: "Smart Watch",
+price: "₹799",
+image: "watch.jpg",
+msg: "I want Smart Watch"
+},
+{
+name: "Bluetooth Speaker",
+price: "₹599",
+image: "speaker.jpg",
+msg: "I want Bluetooth Speaker"
+}
+];
+
+const box = document.getElementById("products");
+
+products.forEach(p => {
+box.innerHTML += `
+<div class="card">
+<img src="${p.image}">
+<div class="info">
+<div class="name">${p.name}</div>
+<div class="price">${p.price}</div>
+<a class="btn" href="https://wa.me/${phone}?text=${encodeURIComponent(p.msg)}">Order on WhatsApp</a>
+</div>
+</div>`;
+});
+</script>
+
+</body>
+</html>
